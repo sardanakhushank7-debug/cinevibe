@@ -115,22 +115,22 @@ export default function RecommendationsScreen({ navigation, route }) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      <View style={styles.navigationBar}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={styles.backButton}
         >
           <Ionicons name="arrow-back" size={23} color="#FFFFFF" />
         </TouchableOpacity>
+      </View>
 
-        <View style={styles.headerText}>
-          <Text style={styles.headerTitle}>Your Recommendations</Text>
-          <Text style={styles.headerSubtitle}>Movies for your vibe</Text>
-        </View>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Your Recommendations</Text>
+        <Text style={styles.headerSubtitle}>Movies for your vibe</Text>
       </View>
 
       <View style={styles.vibeBox}>
-        <Ionicons name="sparkles" size={18} color="#A78BFA" />
+        <Ionicons name="sparkles" size={25} color="#A78BFA" />
 
         <Text style={styles.vibeText} numberOfLines={2}>
           Vibe: {vibe}
@@ -163,26 +163,33 @@ export default function RecommendationsScreen({ navigation, route }) {
           </TouchableOpacity>
         </View>
       ) : (
-        <FlatList
-          data={movies}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={renderMovie}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.list}
-          onEndReached={loadMoreMovies}
-          onEndReachedThreshold={0.5}
-          ListHeaderComponent={
+        <View style={styles.resultsContainer}>
+          <View style={styles.resultsHeader}>
             <Text style={styles.resultsTitle}>
-              {movies.length} movies found
+              Recommended Movies
             </Text>
-          }
-          ListFooterComponent={renderFooter}
-          ListEmptyComponent={
-            <Text style={styles.message}>
-              No movies found. Try another vibe.
+
+            <Text style={styles.resultsCount}>
+              {movies.length} found
             </Text>
-          }
-        />
+          </View>
+
+          <FlatList
+            data={movies}
+            keyExtractor={(item) => item.id.toString()}
+            renderItem={renderMovie}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.list}
+            onEndReached={loadMoreMovies}
+            onEndReachedThreshold={0.5}
+            ListFooterComponent={renderFooter}
+            ListEmptyComponent={
+              <Text style={styles.message}>
+                No movies found. Try another vibe.
+              </Text>
+            }
+          />
+        </View>
       )}
     </View>
   );
@@ -195,10 +202,9 @@ const styles = StyleSheet.create({
     paddingTop: 55,
     paddingHorizontal: 20,
   },
-  header: {
+  navigationBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 24,
   },
   backButton: {
     width: 43,
@@ -207,43 +213,60 @@ const styles = StyleSheet.create({
     backgroundColor: '#252038',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 13,
   },
-  headerText: {
-    flex: 1,
+  header: {
+    alignItems: 'center',
+    marginTop: 12,
+    marginBottom: 24,
   },
   headerTitle: {
     color: '#FFFFFF',
-    fontSize: 20,
+    fontSize: 26,
     fontWeight: 'bold',
+    textAlign: 'center',
   },
   headerSubtitle: {
     color: '#9992A8',
-    fontSize: 12,
-    marginTop: 4,
+    fontSize: 14,
+    marginTop: 8,
+    textAlign: 'center',
   },
   vibeBox: {
-    flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#252038',
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 22,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 25,
     gap: 10,
   },
   vibeText: {
     color: '#D7CFFF',
-    fontSize: 13,
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  resultsContainer: {
     flex: 1,
   },
-  list: {
-    paddingBottom: 30,
+  resultsHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 17,
+    gap: 10,
   },
   resultsTitle: {
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',
-    marginBottom: 17,
+    flex: 1,
+  },
+  resultsCount: {
+    color: '#A78BFA',
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  list: {
+    paddingBottom: 30,
   },
   center: {
     flex: 1,
@@ -263,6 +286,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: 'bold',
     marginTop: 17,
+    textAlign: 'center',
   },
   retryButton: {
     backgroundColor: '#7654E8',
