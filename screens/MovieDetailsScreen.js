@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -42,6 +41,10 @@ export default function MovieDetailsScreen({ navigation, route }) {
     fetchDetails();
   }, [movieId]);
 
+  const handleGoBack = () => {
+    navigation.goBack();
+  };
+
   if (loading) {
     return (
       <View style={styles.center}>
@@ -60,7 +63,7 @@ export default function MovieDetailsScreen({ navigation, route }) {
 
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => navigation.goBack()}
+          onPress={handleGoBack}
         >
           <Text style={styles.backText}>Go Back</Text>
         </TouchableOpacity>
@@ -70,6 +73,14 @@ export default function MovieDetailsScreen({ navigation, route }) {
 
   const backdrop = getBackdropUrl(movie.backdrop_path);
   const poster = getPosterUrl(movie.poster_path);
+
+  const movieRating = movie.vote_average
+    ? movie.vote_average.toFixed(1) + ' / 10'
+    : 'Not rated';
+
+  const movieRuntime = movie.runtime
+    ? `${movie.runtime} minutes`
+    : 'N/A';
 
   return (
     <ScrollView style={styles.container}>
@@ -82,7 +93,7 @@ export default function MovieDetailsScreen({ navigation, route }) {
 
         <TouchableOpacity
           style={styles.backIcon}
-          onPress={() => navigation.goBack()}
+          onPress={handleGoBack}
         >
           <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
         </TouchableOpacity>
@@ -105,9 +116,7 @@ export default function MovieDetailsScreen({ navigation, route }) {
               <Ionicons name="star" size={17} color="#FFC857" />
 
               <Text style={styles.rating}>
-                {movie.vote_average
-                  ? movie.vote_average.toFixed(1) + ' / 10'
-                  : 'Not rated'}
+                {movieRating}
               </Text>
             </View>
           </View>
@@ -140,7 +149,7 @@ export default function MovieDetailsScreen({ navigation, route }) {
           <View style={styles.infoItem}>
             <Text style={styles.infoLabel}>Runtime</Text>
             <Text style={styles.infoValue}>
-              {movie.runtime ? `${movie.runtime} minutes` : 'N/A'}
+              {movieRuntime}
             </Text>
           </View>
         </View>
