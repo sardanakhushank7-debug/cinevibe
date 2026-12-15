@@ -83,13 +83,18 @@ export default function MovieDetailsScreen({ navigation, route }) {
     : 'N/A';
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      showsVerticalScrollIndicator={false}
+    >
       <View style={styles.imageContainer}>
         {backdrop ? (
           <Image source={{ uri: backdrop }} style={styles.backdrop} />
         ) : (
           <View style={styles.backdrop} />
         )}
+
+        <View style={styles.backdropOverlay} />
 
         <TouchableOpacity
           style={styles.backIcon}
@@ -102,7 +107,10 @@ export default function MovieDetailsScreen({ navigation, route }) {
       <View style={styles.content}>
         <View style={styles.movieHeader}>
           {poster && (
-            <Image source={{ uri: poster }} style={styles.poster} />
+            <Image
+              source={{ uri: poster }}
+              style={styles.poster}
+            />
           )}
 
           <View style={styles.movieInfo}>
@@ -113,12 +121,36 @@ export default function MovieDetailsScreen({ navigation, route }) {
             </Text>
 
             <View style={styles.ratingContainer}>
-              <Ionicons name="star" size={17} color="#FFC857" />
+              <Ionicons name="star" size={18} color="#FFC857" />
 
               <Text style={styles.rating}>
                 {movieRating}
               </Text>
             </View>
+          </View>
+        </View>
+
+        <View style={styles.extraInfo}>
+          <View style={styles.infoItem}>
+            <Ionicons name="calendar-outline" size={22} color="#A78BFA" />
+
+            <Text style={styles.infoLabel}>Release Date</Text>
+
+            <Text style={styles.infoValue}>
+              {movie.release_date || 'N/A'}
+            </Text>
+          </View>
+
+          <View style={styles.infoDivider} />
+
+          <View style={styles.infoItem}>
+            <Ionicons name="time-outline" size={22} color="#A78BFA" />
+
+            <Text style={styles.infoLabel}>Runtime</Text>
+
+            <Text style={styles.infoValue}>
+              {movieRuntime}
+            </Text>
           </View>
         </View>
 
@@ -137,22 +169,6 @@ export default function MovieDetailsScreen({ navigation, route }) {
         <Text style={styles.overview}>
           {movie.overview || 'No overview available.'}
         </Text>
-
-        <View style={styles.extraInfo}>
-          <View style={styles.infoItem}>
-            <Text style={styles.infoLabel}>Release Date</Text>
-            <Text style={styles.infoValue}>
-              {movie.release_date || 'N/A'}
-            </Text>
-          </View>
-
-          <View style={styles.infoItem}>
-            <Text style={styles.infoLabel}>Runtime</Text>
-            <Text style={styles.infoValue}>
-              {movieRuntime}
-            </Text>
-          </View>
-        </View>
       </View>
     </ScrollView>
   );
@@ -171,6 +187,11 @@ const styles = StyleSheet.create({
     height: 260,
     backgroundColor: '#252038',
   },
+  backdropOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(20,15,30,0.8)',
+    opacity: 0.3,
+  },
   backIcon: {
     position: 'absolute',
     top: 55,
@@ -187,44 +208,80 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   movieHeader: {
-    flexDirection: 'row',
-    marginTop: -65,
-    alignItems: 'flex-end',
+    alignItems: 'center',
+    marginTop: -130,
   },
   poster: {
-    width: 115,
-    height: 165,
-    borderRadius: 12,
+    width: 150,
+    height: 225,
+    borderRadius: 14,
     borderWidth: 2,
     borderColor: '#39334D',
     backgroundColor: '#252038',
   },
   movieInfo: {
-    flex: 1,
-    marginLeft: 14,
-    paddingBottom: 5,
+    alignItems: 'center',
+    width: '100%',
+    marginTop: 20,
   },
   title: {
     color: '#FFFFFF',
-    fontSize: 20,
+    fontSize: 26,
     fontWeight: 'bold',
-    lineHeight: 27,
+    lineHeight: 33,
+    textAlign: 'center',
   },
   year: {
     color: '#AAA6B8',
-    fontSize: 12,
-    marginTop: 7,
+    fontSize: 13,
+    marginTop: 8,
+    textAlign: 'center',
   },
   ratingContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 10,
-    gap: 6,
+    backgroundColor: '#252038',
+    borderRadius: 20,
+    marginTop: 14,
+    paddingVertical: 9,
+    paddingHorizontal: 16,
+    gap: 7,
   },
   rating: {
     color: '#FFC857',
     fontWeight: 'bold',
-    fontSize: 13,
+    fontSize: 14,
+  },
+  extraInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#252038',
+    borderRadius: 16,
+    marginTop: 28,
+    paddingVertical: 20,
+    paddingHorizontal: 12,
+  },
+  infoItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  infoDivider: {
+    width: 1,
+    height: 65,
+    backgroundColor: '#39334D',
+  },
+  infoLabel: {
+    color: '#8F899F',
+    fontSize: 12,
+    marginTop: 9,
+    textAlign: 'center',
+  },
+  infoValue: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
+    marginTop: 7,
+    textAlign: 'center',
   },
   sectionTitle: {
     color: '#FFFFFF',
@@ -251,25 +308,7 @@ const styles = StyleSheet.create({
   overview: {
     color: '#B9B4C5',
     fontSize: 14,
-    lineHeight: 23,
-  },
-  extraInfo: {
-    flexDirection: 'row',
-    marginTop: 28,
-    gap: 30,
-  },
-  infoItem: {
-    flex: 1,
-  },
-  infoLabel: {
-    color: '#8F899F',
-    fontSize: 12,
-  },
-  infoValue: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '600',
-    marginTop: 7,
+    lineHeight: 24,
   },
   center: {
     flex: 1,
