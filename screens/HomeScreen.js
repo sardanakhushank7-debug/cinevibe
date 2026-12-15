@@ -69,7 +69,9 @@ export default function HomeScreen({ navigation }) {
       <Header />
 
       <View style={styles.hero}>
-        <Text style={styles.eyebrow}>YOUR NEXT MOVIE STARTS HERE</Text>
+        <Text style={styles.eyebrow}>
+          YOUR NEXT MOVIE STARTS HERE
+        </Text>
 
         <Text style={styles.title}>
           What's your <Text style={styles.highlight}>vibe?</Text>
@@ -78,6 +80,25 @@ export default function HomeScreen({ navigation }) {
         <Text style={styles.subtitle}>
           Tell us how you're feeling. We'll find the perfect movie for you.
         </Text>
+      </View>
+
+      <Text style={styles.moodTitle}>Pick Your Mood</Text>
+
+      <View style={styles.moodGrid}>
+        {moods.map((mood) => (
+          <VibeButton
+            key={mood.label}
+            mood={mood}
+            selected={selectedMood === mood.label}
+            onPress={() => handleMoodSelect(mood)}
+          />
+        ))}
+      </View>
+
+      <View style={styles.orContainer}>
+        <View style={styles.line} />
+        <Text style={styles.orText}>OR DESCRIBE YOUR VIBE</Text>
+        <View style={styles.line} />
       </View>
 
       <View style={styles.searchContainer}>
@@ -99,23 +120,6 @@ export default function HomeScreen({ navigation }) {
             <Ionicons name="close-circle" size={20} color="#77738B" />
           </TouchableOpacity>
         )}
-      </View>
-
-      <View style={styles.orContainer}>
-        <View style={styles.line} />
-        <Text style={styles.orText}>OR PICK YOUR MOOD</Text>
-        <View style={styles.line} />
-      </View>
-
-      <View style={styles.moodGrid}>
-        {moods.map((mood) => (
-          <VibeButton
-            key={mood.label}
-            mood={mood}
-            selected={selectedMood === mood.label}
-            onPress={() => handleMoodSelect(mood)}
-          />
-        ))}
       </View>
 
       {error !== '' && (
@@ -149,20 +153,23 @@ const styles = StyleSheet.create({
     paddingBottom: 35,
   },
   hero: {
-    marginTop: 45,
-    marginBottom: 28,
+    marginTop: 40,
+    marginBottom: 35,
+    alignItems: 'center',
   },
   eyebrow: {
     color: '#A78BFA',
     fontSize: 11,
     fontWeight: 'bold',
     letterSpacing: 2,
-    marginBottom: 13,
+    marginBottom: 16,
+    textAlign: 'center',
   },
   title: {
     color: '#FFFFFF',
-    fontSize: 37,
+    fontSize: 38,
     fontWeight: 'bold',
+    textAlign: 'center',
   },
   highlight: {
     color: '#A78BFA',
@@ -171,28 +178,25 @@ const styles = StyleSheet.create({
     color: '#AAA6B8',
     fontSize: 15,
     lineHeight: 23,
-    marginTop: 12,
+    marginTop: 14,
+    textAlign: 'center',
+    paddingHorizontal: 10,
   },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#201D2D',
-    borderWidth: 1,
-    borderColor: '#39334D',
-    borderRadius: 15,
-    paddingHorizontal: 15,
-    height: 58,
-  },
-  input: {
-    flex: 1,
+  moodTitle: {
     color: '#FFFFFF',
-    fontSize: 14,
-    marginLeft: 11,
+    fontSize: 19,
+    fontWeight: 'bold',
+    marginBottom: 18,
+  },
+  moodGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
   },
   orContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 29,
+    marginVertical: 25,
   },
   line: {
     flex: 1,
@@ -206,10 +210,21 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
     marginHorizontal: 12,
   },
-  moodGrid: {
+  searchContainer: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#201D2D',
+    borderWidth: 1,
+    borderColor: '#39334D',
+    borderRadius: 15,
+    paddingHorizontal: 15,
+    height: 62,
+  },
+  input: {
+    flex: 1,
+    color: '#FFFFFF',
+    fontSize: 14,
+    marginLeft: 11,
   },
   errorText: {
     color: '#FF7777',
@@ -221,7 +236,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#7654E8',
     height: 57,
     borderRadius: 15,
-    marginTop: 30,
+    marginTop: 24,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
