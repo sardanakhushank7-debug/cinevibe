@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -76,17 +75,21 @@ export default function RecommendationsScreen({ navigation, route }) {
     }
   };
 
+  const openMovieDetails = (movieId) => {
+    navigation.navigate('MovieDetails', {
+      movieId: movieId,
+    });
+  };
+
   // Display each movie using the reusable MovieCard
-  const renderMovie = ({ item }) => (
-    <MovieCard
-      movie={item}
-      onPress={() =>
-        navigation.navigate('MovieDetails', {
-          movieId: item.id,
-        })
-      }
-    />
-  );
+  const renderMovie = ({ item }) => {
+    return (
+      <MovieCard
+        movie={item}
+        onPress={() => openMovieDetails(item.id)}
+      />
+    );
+  };
 
   // Loading indicator at the bottom of the movie list
   const renderFooter = () => {
