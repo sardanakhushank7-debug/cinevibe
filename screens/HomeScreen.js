@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   View,
@@ -18,6 +17,16 @@ export default function HomeScreen({ navigation }) {
   const [vibe, setVibe] = useState('');
   const [selectedMood, setSelectedMood] = useState(null);
   const [error, setError] = useState('');
+
+  const handleVibeChange = (text) => {
+    setVibe(text);
+    setSelectedMood(null);
+    setError('');
+  };
+
+  const handleClearVibe = () => {
+    setVibe('');
+  };
 
   // Select a predefined mood
   const handleMoodSelect = (mood) => {
@@ -79,18 +88,14 @@ export default function HomeScreen({ navigation }) {
           placeholder="Something dark and mysterious..."
           placeholderTextColor="#77738B"
           value={vibe}
-          onChangeText={(text) => {
-            setVibe(text);
-            setSelectedMood(null);
-            setError('');
-          }}
+          onChangeText={handleVibeChange}
           multiline={false}
           returnKeyType="search"
           onSubmitEditing={handleFindMovies}
         />
 
         {vibe.length > 0 && (
-          <TouchableOpacity onPress={() => setVibe('')}>
+          <TouchableOpacity onPress={handleClearVibe}>
             <Ionicons name="close-circle" size={20} color="#77738B" />
           </TouchableOpacity>
         )}
